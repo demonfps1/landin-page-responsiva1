@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persone122 - Minecraft Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #242424;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --text-tertiary: #808080;
+            --accent: #ffffff;
+            --border: #2a2a2a;
+            --hover: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-tertiary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .profile-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .profile-img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+        }
+
+        .section {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--text-primary), var(--text-tertiary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-tertiary);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .service-card > p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .price-list {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-item span:first-child {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.6rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--text-primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .package-details {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .package-details p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .package-details p:last-child {
+            margin-bottom: 0;
+        }
+
+        .package-details strong {
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tech-badge:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .contact-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 4rem;
+            border: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover {
+            border-color: var(--text-tertiary);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-details h4 {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            position: relative;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 2rem;
+            width: 40px;
+            height: 40px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .step h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 8rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+        }
+
+        @media (max-width: 968px) {
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .hero-text .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">Persone122</div>
+            <ul class="nav-links">
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="version-badge">
+                        <i class="fas fa-code"></i>
+                        Versões 1.12.2 - Latest
+                    </div>
+                    <h1>Minecraft Developer</h1>
+                    <p class="subtitle">Especialista em Skript & Custom NPCs</p>
+                    <p>Transformo ideias complexas em sistemas funcionais. Mais de 3 anos de experiência desenvolvendo soluções customizadas para servidores Minecraft.</p>
+                    <div class="cta-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-message"></i>
+                            Iniciar Projeto
+                        </a>
+                        <a href="#services" class="btn btn-secondary">
+                            <i class="fas fa-briefcase"></i>
+                            Ver Serviços
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Serviços Profissionais</h2>
+                <p>Soluções completas para elevar seu servidor ao próximo nível</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🤖</div>
+                        <h3>Custom NPCs</h3>
+                    </div>
+                    <p>NPCs personalizados com quests, diálogos e interações complexas para criar experiências imersivas.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Quest Simples</span>
+                            <span class="price">R$ 2,50</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Quest + Skript Integrado</span>
+                            <span class="price">R$ 5,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>NPC Completo (5+ quests)</span>
+                            <span class="price">R$ 20,00+</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Diálogos personalizados e ramificados</li>
+                        <li>Sistemas de recompensa balanceados</li>
+                        <li>Integração com menus e GUIs</li>
+                        <li>Progressão de storyline épica</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">⚡</div>
+                        <h3>Skripts Customizados</h3>
+                    </div>
+                    <p>Scripts otimizados e escaláveis para qualquer funcionalidade que seu servidor precise.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>0-50 linhas (Simples)</span>
+                            <span class="price">R$ 15,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>51-100 linhas (Médio)</span>
+                            <span class="price">R$ 30,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>101-200 linhas (Complexo)</span>
+                            <span class="price">R$ 55,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>200+ linhas (Avançado)</span>
+                            <span class="price">Orçamento</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Sistemas de economia robustos</li>
+                        <li>Minigames customizados</li>
+                        <li>Menus interativos profissionais</li>
+                        <li>Sistemas de rank e progressão</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🎁</div>
+                        <h3>Pacotes Completos</h3>
+                    </div>
+                    <p>Soluções end-to-end com economia de até 40% comparado aos serviços individuais.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Starter Pack</span>
+                            <span class="price">R$ 50,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Professional Pack</span>
+                            <span class="price">R$ 120,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Premium Pack</span>
+                            <span class="price">R$ 250,00</span>
+                        </div>
+                    </div>
+
+                    <div class="package-details">
+                        <p><strong>📦 Starter Pack:</strong> Sistema de economia básico + 3 NPCs com quests + Menu de loja + Sistema de rank inicial. Ideal para servidores em crescimento.</p>
+                        
+                        <p><strong>💼 Professional Pack:</strong> Sistema de economia avançado + 8 NPCs com storyline + 2 Minigames + Sistema de ranks completo + Menus administrativos.</p>
+                        
+                        <p><strong>👑 Premium Pack:</strong> Servidor completo turnkey: Economia + 15+ NPCs com storyline épica + 4 Minigames + Sistema de clans/guilds + Boss customizados + Sistema de missões diárias + Eventos automáticos.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🔧</div>
+                        <h3>Serviços Adicionais</h3>
+                    </div>
+                    <p>Manutenção, otimização e melhorias para sistemas já existentes em seu servidor.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Otimização de Scripts</span>
+                            <span class="price">R$ 15-30</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Correção de Bugs</span>
+                            <span class="price">R$ 10-25</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Configuração de Addons</span>
+                            <span class="price">R$ 10-20</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Sistema de Economia</span>
+                            <span class="price">R$ 40-60</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Refatoração para melhor performance</li>
+                        <li>Debugging e resolução de crashes</li>
+                        <li>Setup de SkBee, SkQuery e outros</li>
+                        <li>Consultoria técnica especializada</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">👤</div>
+                        <h3>NPCs Especializados</h3>
+                    </div>
+                    <p>NPCs customizados para diferentes finalidades e mecânicas avançadas de gameplay.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>NPC Decorativo</span>
+                            <span class="price">R$ 1,50</span>
+                        </div>
+                        <div class="price-item">
+                            <span>NPC Comerciante</span>
+                            <span class="price">R$ 8,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>NPC Boss/Dungeon</span>
+                            <span class="price">R$ 15,00</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Sistema de Storyline</span>
+                            <span class="price">R$ 50+</span>
+                        </div>
+                    </div>
+
+                    <div class="package-details">
+                        <p><strong>💎 Sistema de Storyline Completo:</strong> História imersiva com 10+ NPCs interconectados, múltiplas quests em sequência narrativa, sistema de progressão com checkpoints, cutscenes cinematográficas, recompensas progressivas e um enredo épico para engajar seus jogadores!</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🎮</div>
+                        <h3>Sistemas Avançados</h3>
+                    </div>
+                    <p>Funcionalidades complexas que transformam a experiência do seu servidor.</p>
+                    
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span>Minigame Completo</span>
+                            <span class="price">R$ 80-150</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Sistema de Clans/Guilds</span>
+                            <span class="price">R$ 100+</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Sistema de Eventos</span>
+                            <span class="price">R$ 60-90</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Boss Customizado</span>
+                            <span class="price">R$ 40-70</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>PvP Arenas, Bedwars, Skywars e mais</li>
+                        <li>Sistema completo de guilds e alianças</li>
+                        <li>Eventos automáticos agendados</li>
+                        <li>Boss com mecânicas e fases únicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por Que Escolher Meus Serviços</h2>
+                <p>Compromisso com qualidade e satisfação do cliente</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Anos de Experiência</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Projetos Entregues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Dias de Suporte Grátis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfação Garantida</div>
+                </div>
+            </div>
+
+            <div class="service-card" style="margin-top: 3rem;">
+                <h3 style="margin-bottom: 1.5rem;">🎯 Diferenciais Profissionais</h3>
+                <ul class="feature-list">
+                    <li><strong>Suporte Pós-Entrega:</strong> 30 dias de suporte técnico gratuito para dúvidas, ajustes e melhorias</li>
+                    <li><strong>Código Documentado:</strong> Comentários detalhados explicando cada função para fácil manutenção futura</li>
+                    <li><strong>Revisões Ilimitadas:</strong> Ajustes e modificações até você aprovar 100% o trabalho final</li>
+                    <li><strong>Entrega Garantida:</strong> 1-15 dias dependendo da complexidade, com atualizações constantes</li>
+                    <li><strong>Desconto Progressivo:</strong> Quanto mais contratar, maiores os descontos nos próximos projetos</li>
+                    <li><strong>Código Enterprise-Grade:</strong> Limpo, organizado e otimizado seguindo best practices</li>
+                    <li><strong>Ampla Compatibilidade:</strong> Suporte completo para versões 1.12.2 até as mais recentes</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; text-align: center;">🛠️ Stack Tecnológico</h3>
+            <div class="tech-stack" style="justify-content: center;">
+                <span class="tech-badge">Skript 2.6 - 2.9</span>
+                <span class="tech-badge">Custom NPCs</span>
+                <span class="tech-badge">SkBee</span>
+                <span class="tech-badge">skript-gui</span>
+                <span class="tech-badge">SkQuery</span>
+                <span class="tech-badge">NBT Systems</span>
+                <span class="tech-badge">Scoreboards</span>
+                <span class="tech-badge">Paper/Spigot</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Processo de Trabalho</h2>
+                <p>Metodologia profissional e transparente do início ao fim</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Briefing Inicial</h4>
+                    <p>Você descreve sua ideia detalhadamente e eu analiso a viabilidade técnica do projeto.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Proposta & Orçamento</h4>
+                    <p>Envio uma proposta completa com escopo, prazo e valor justo baseado na complexidade.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Pagamento Inicial</h4>
+                    <p>50% do valor para iniciar o desenvolvimento e reservar o slot no cronograma.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Desenvolvimento</h4>
+                    <p>Desenvolvimento com atualizações regulares sobre o progresso do projeto.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h4>Testes & Revisão</h4>
+                    <p>Você testa tudo em seu servidor e solicita ajustes necessários.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h4>Entrega Final</h4>
+                    <p>Pagamento dos 50% restantes e entrega com documentação completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Vamos Trabalhar Juntos</h3>
+                        <p>Pronto para transformar suas ideias em realidade? Entre em contato e vamos discutir seu projeto.</p>
+                        <div style="padding: 1rem; background: var(--bg-primary); border-radius: 8px; border: 1px solid var(--border);">
+                            <p style="margin: 0; font-size: 0.95rem;"><i class="fas fa-clock"></i> <strong>Tempo de resposta:</strong> Até 24 horas</p>
+                        </div>
+                    </div>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>demonfps10@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-discord"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Discord</h4>
+                                <p>persone122</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">© 2024 Persone122 - Minecraft Developer</p>
+            <p>Transformando ideias em realidade, um script por vez.</p>
+        </div>
+    </footer>
+</body>
+</html>
